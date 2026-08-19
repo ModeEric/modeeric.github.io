@@ -1,228 +1,206 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Eric Modesitt — ML researcher working on LLM reliability, uncertainty quantification, and sequential inference.">
-    <meta name="author" content="Eric Modesitt">
-    <meta name="keywords" content="Eric Modesitt, ML Researcher, Machine Learning, LLM, Large Language Models, Uncertainty Quantification, Sequential Inference, AI Reliability">
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://modeeric.github.io/">
-    <meta property="og:title" content="Eric Modesitt — ML Researcher">
-    <meta property="og:description" content="Builder–researcher focused on reliability, calibration, and robustness in large language models.">
-    <meta property="og:site_name" content="Eric Modesitt">
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://modeeric.github.io/">
-    <meta property="twitter:title" content="Eric Modesitt — ML Researcher">
-    <meta property="twitter:description" content="Builder–researcher focused on reliability, calibration, and robustness in large language models.">
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
-
-    <title>Eric Modesitt — ML Researcher</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eric Modesitt</title>
+<meta name="description" content="ML researcher focused on the reliability, robustness, and safety of large language models. Anthropic Fellow researching when activation-probe safety monitors fail and how to predict failure before deployment.">
+<meta property="og:title" content="Eric Modesitt">
+<meta property="og:description" content="ML researcher focused on the reliability, robustness, and safety of large language models. Anthropic Fellow researching when activation-probe safety monitors fail and how to predict failure before deployment.">
+<meta property="og:url" content="https://modeeric.github.io/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='6'%20fill='%231c1c1c'/%3E%3Crect%20x='9'%20y='9'%20width='14'%20height='14'%20fill='%23fdfdfa'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#fdfdfa;
+  --text:#1c1c1c;
+  --muted:#5c5b57;
+  --link:#23518f;
+  --rule:#e3e1da;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#17181b;
+    --text:#e7e5df;
+    --muted:#a4a29b;
+    --link:#a5c0e6;
+    --rule:#2e2f34;
+  }
+}
+*{box-sizing:border-box}
+html{overflow-wrap:break-word}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Charter,"Bitstream Charter",Georgia,Cambria,"Times New Roman",serif;
+  font-size:1.0625rem;
+  line-height:1.65;
+}
+main{max-width:65ch;margin:0 auto;padding:3.5rem 1.25rem 2rem}
+h1{font-size:1.85rem;font-weight:600;letter-spacing:-0.01em;margin:0 0 .3rem;line-height:1.2}
+.headline{margin:0 0 .15rem}
+.where{margin:0;color:var(--muted)}
+header nav{margin-top:.9rem;font-size:.95rem}
+header nav a{margin-right:.35rem}
+header nav a+a{margin-left:.35rem}
+.bio{margin:1.4rem 0 0}
+.contact-h{border-top:none;padding-top:0;margin-top:0}
+h2{
+  font-size:.82rem;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  color:var(--muted);
+  border-top:1px solid var(--rule);
+  padding-top:1.6rem;
+  margin:2.6rem 0 1.1rem;
+}
+h3{font-size:1.17rem;font-weight:600;margin:0 0 .1rem;line-height:1.4}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+.venue{font-variant-caps:all-small-caps;letter-spacing:.05em;color:var(--muted);font-size:1rem}
+.pub{margin:0 0 1.8rem}
+.pub p{margin:.3rem 0}
+.authors{font-size:.93rem;color:var(--muted)}
+.publinks{font-size:.93rem;overflow-wrap:anywhere}
+.sep{color:var(--muted);padding:0 .2rem}
+ul.plain{list-style:none;margin:0;padding:0}
+ul.plain>li{margin:0 0 1.35rem}
+ul.xp>li{display:grid;grid-template-columns:11.5ch 1fr;gap:0 1.25rem}
+@media(max-width:560px){ul.xp>li{display:block}.xp .dates{display:block;margin-bottom:.1rem}}
+.dates{font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.role{font-weight:600}
+.detail{font-size:.97rem;margin:.15rem 0 0}
+ul.repos>li{margin:0 0 .85rem}
+.repo{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em}
+footer{border-top:1px solid var(--rule);margin:2.8rem 0 0;padding:1.4rem 0 0;font-size:.95rem}
+footer p{margin:.3rem 0}
+.copy{color:var(--muted);font-size:.88rem;margin-top:1.2rem}
+</style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="nav">
-        <div class="container">
-            <div class="nav-content">
-                <a href="/" class="logo">Eric Modesitt</a>
-                <div class="nav-links">
-                    <a href="#research">Research</a>
-                    <a href="#publications">Publications</a>
-                    <a href="#experience">Experience</a>
-                    <a href="blog.html">Blog</a>
-                    <a href="#contact">Contact</a>
-                </div>
-                <button class="mobile-menu-btn" aria-label="Toggle menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-            </div>
-        </div>
-    </nav>
+<main>
 
-    <!-- Hero / intro -->
-    <header class="hero">
-        <div class="container">
-            <h1 class="hero-name">Eric Modesitt</h1>
-            <p class="hero-role">ML Researcher — LLM reliability, uncertainty quantification, sequential inference</p>
-            <p class="hero-bio">Builder–researcher focused on <strong>reliability, calibration, and robustness in large language models</strong>. I design sequential inference systems that provide statistical guarantees on model outputs—work motivated by ensuring AI systems remain trustworthy as they scale.</p>
-            <div class="hero-meta">
-                <div class="hero-contact">
-                    <a href="mailto:ericmodesitt89@gmail.com">email</a>
-                    <a href="https://github.com/modeeric" target="_blank" rel="noopener">github</a>
-                    <a href="https://linkedin.com/in/eric-modesitt" target="_blank" rel="noopener">linkedin</a>
-                </div>
-                <div class="hero-location">Arlington, Virginia</div>
-            </div>
-        </div>
-    </header>
+<header>
+  <h1>Eric Modesitt</h1>
+  <p class="headline">ML Researcher — AI Safety, LLM Reliability &amp; Interpretability</p>
+  <p class="where">Berkeley, California</p>
+  <nav aria-label="Profiles">
+    <a href="https://github.com/ModeEric">GitHub</a><span class="sep">·</span><a href="https://linkedin.com/in/eric-modesitt">LinkedIn</a><span class="sep">·</span><a href="https://huggingface.co/ericmodesitt">Hugging&nbsp;Face</a><span class="sep">·</span><a href="mailto:ericmodesitt89@gmail.com">Email</a>
+  </nav>
+  <p class="bio">Builder–researcher focused on the reliability, robustness, and safety of large language models. Currently an Anthropic Fellow researching when activation-probe safety monitors fail and how to predict failure before deployment. Background spans statistical guarantees for LLM inference, large-scale data curation, and production ML reliability.</p>
+</header>
 
-    <main>
-    <div class="container">
+<section aria-labelledby="now">
+  <h2 id="now">Now</h2>
+  <p><span class="role">AI Safety Fellow, Anthropic Fellows Program</span><br>
+  <span class="dates">Aug 2026–present · Berkeley, CA</span></p>
+  <p>Safeguards-mentored research project studying when activation-probe safety monitors fail — mapping failure modes of linear probes for policy enforcement and predicting probe performance from the written policy itself.</p>
+</section>
 
-        <!-- Research interests -->
-        <section class="section" id="research">
-            <h2>Research interests</h2>
-            <dl class="dl-grid">
-                <dt>Sequential inference</dt>
-                <dd>Systems with statistical guarantees, early stopping, and optimal cost–accuracy tradeoffs.</dd>
+<section aria-labelledby="research">
+  <h2 id="research">Research &amp; Publications</h2>
 
-                <dt>Uncertainty &amp; calibration</dt>
-                <dd>Reliable, well-calibrated model outputs with principled uncertainty estimation.</dd>
+  <article class="pub">
+    <h3><a href="https://arxiv.org/abs/2412.14436">ORBIT: Cost-Effective Dataset Curation for Large Language Model Domain Adaptation with an Astronomy Case Study</a></h3>
+    <p class="venue">ACL 2025 Findings · First author</p>
+    <p class="authors">Eric Modesitt, Ke Yang, Spencer Hulsey, Chengxiang Zhai, Volodymyr Kindratenko</p>
+    <p>Refined the 1.3T-token FineWeb-Edu corpus into a 10B-token astronomy subset; fine-tuning LLaMA-3-8B on the curated data improved MMLU astronomy from 69% to 76%. The method was also validated on law and medicine. Datasets, code, and model are open-sourced.</p>
+    <p class="publinks"><a href="https://arxiv.org/abs/2412.14436">arXiv</a><span class="sep">·</span><a href="https://aclanthology.org/2025.findings-acl.51/">ACL Anthology</a><span class="sep">·</span><a href="https://github.com/ModeEric/ORBIT-Llama">Code</a></p>
+  </article>
 
-                <dt>Robustness testing</dt>
-                <dd>Stress-testing models via perturbations, distribution shift, and adversarial inputs.</dd>
+  <article class="pub">
+    <h3>Sequential Multi-Persona Direct Logit Inference (SMP-DLI)</h3>
+    <p class="venue">Working paper · 2025</p>
+    <p>A sequential LLM inference system that adaptively allocates compute based on confidence: calibrated uncertainty estimates, statistical early stopping, and methods for knowing when models should abstain.</p>
+  </article>
 
-                <dt>Efficient ensembles</dt>
-                <dd>Adaptive computation using KV caching and low-cost branching strategies.</dd>
-            </dl>
-        </section>
+  <article class="pub">
+    <h3>Scalable Oversight Through Human-AI Complementarity for Harm Detection</h3>
+    <p class="venue">Paper in preparation · SPAR, Spring 2026</p>
+    <p class="authors">SPAR (Supervised Program for Alignment Research), methods team; project led by Rishub Jain (Google DeepMind)</p>
+    <p>Methods for increasing human–AI complementarity on harm-identification tasks: a learned (LoRA-based) confidence signal and learned routing for combining human and AI judgments. Designed the team's calibration protocol.</p>
+    <p class="publinks"><a href="https://sparai.org/projects/sp26/recu4ePI8o6thONSs">Project page</a></p>
+  </article>
 
-        <hr>
+  <article class="pub">
+    <h3>civic-evals — Civic Information Reliability</h3>
+    <p class="venue">CORDA Democracy Fellowship · 2026</p>
+    <p class="authors">1st cohort, Project 03; Fellow (one of six); project led by Justin Shenk (BlueDot Impact)</p>
+    <p>An open evaluation suite, built on inspect-ai, measuring how reliably LLMs answer civic questions — 1,214 graded answers across 8 evals and 9 scorers. Fellows built the persona-drift taxonomy, sycophancy and demographic-bias analyses, and a cross-model bias study on byte-identical candidate profiles differing only in policy direction.</p>
+    <p class="publinks"><a href="https://civicevals.org">civicevals.org</a><span class="sep">·</span><a href="https://github.com/ModeEric/civic-evals">Code</a></p>
+  </article>
+</section>
 
-        <!-- Selected research -->
-        <section class="section" id="publications">
-            <h2>Selected research</h2>
+<section aria-labelledby="experience">
+  <h2 id="experience">Experience</h2>
+  <ul class="plain xp">
+    <li>
+      <span class="dates">Aug 2026–present</span>
+      <span class="role">AI Safety Fellow</span> · Anthropic Fellows Program · Berkeley, CA
+      <p class="detail">See <a href="#now">Now</a>.</p>
+    </li>
+    <li>
+      <span class="dates">Spring 2026</span>
+      <span class="role">Researcher, Methods Team (Scalable Oversight)</span> · SPAR
+      <p class="detail">Mentor: Rishub Jain, Google DeepMind.</p>
+    </li>
+    <li>
+      <span class="dates">2026</span>
+      <span class="role">Democracy Fellow</span> · CORDA Democracy Fellowship
+      <p class="detail">civic-evals, with BlueDot Impact.</p>
+    </li>
+    <li>
+      <span class="dates">Aug 2025–Jul 2026</span>
+      <span class="role">Software Engineer, ML Infrastructure</span> · Capital One · Arlington, VA
+      <p class="detail">Reliability checks and validation systems for production ML pipelines; automated testing frameworks reducing manual verification by 99%.</p>
+    </li>
+    <li>
+      <span class="dates">Jan 2025–Aug 2025</span>
+      <span class="role">Graduate Research Assistant, IR &amp; LLMs</span> · Zhai Lab, UIUC
+      <p class="detail">Built a 135M-parameter Transformer reranker competitive with multi-billion-parameter baselines; contributed to work awarded SIGIR 2025 Spotlight; first-author publications in ACL Findings and SIGIR.</p>
+    </li>
+    <li>
+      <span class="dates">Aug 2023–Dec 2024</span>
+      <span class="role">Student Researcher</span> · NCSA
+      <p class="detail">Trained domain-specific LLMs using selective pretraining and noise-filtered corpora; HPC-scale workflows; parameter-efficient tuning.</p>
+    </li>
+  </ul>
+</section>
 
-            <div class="entry">
-                <div class="entry-year">2025</div>
-                <div>
-                    <h3 class="entry-title">Sequential Multi-Persona Direct Logit Inference (SMP-DLI)</h3>
-                    <div class="entry-meta">Working paper</div>
-                    <div class="entry-body">
-                        <p>A sequential LLM inference system that adaptively allocates compute based on confidence. Demonstrates <strong>calibrated uncertainty estimates</strong>, statistical early stopping, and methods for knowing when models should abstain. Evaluated across MMLU, ARC-Challenge, HellaSwag, and CommonsenseQA.</p>
-                    </div>
-                </div>
-            </div>
+<section aria-labelledby="oss">
+  <h2 id="oss">Selected Open Source</h2>
+  <ul class="plain repos">
+    <li><a class="repo" href="https://github.com/ModeEric/repro-toy-models-2022">repro-toy-models-2022</a> — reproduction and additional experiments of Anthropic's "Toy Models of Superposition"</li>
+    <li><a class="repo" href="https://github.com/ModeEric/ORBIT-Llama">ORBIT-Llama</a> — code for the ORBIT paper</li>
+    <li><a class="repo" href="https://github.com/ModeEric/civic-evals">civic-evals</a> — open evaluation suite for civic information reliability</li>
+    <li><a class="repo" href="https://github.com/ModeEric/100-Days-of-CUDA">100-Days-of-CUDA</a> — 100 days of CUDA kernels</li>
+    <li><a class="repo" href="https://github.com/ModeEric/chess-reason-grpo">chess-reason-grpo</a> — applying DeepSeek-R1 ideas to chess</li>
+  </ul>
+</section>
 
-            <div class="entry">
-                <div class="entry-year">2024</div>
-                <div>
-                    <h3 class="entry-title">ORBIT: Cost-Effective Dataset Curation for LLM Domain Adaptation with an Astronomy Case Study</h3>
-                    <div class="entry-meta">ACL Findings · first author</div>
-                    <div class="entry-body">
-                        <p>A scalable data filtering pipeline over <strong>11T tokens</strong>, showing that data quality dominates scale. Consistent multi-point MMLU gains on smaller, cleaner corpora.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+<section aria-labelledby="education">
+  <h2 id="education">Education</h2>
+  <ul class="plain">
+    <li>
+      <span class="role">M.C.S., Computer Science (Data Science Specialization)</span> · University of Illinois Urbana-Champaign, 2025
+      <p class="detail">GPA 4.0</p>
+    </li>
+    <li>
+      <span class="role">B.S., Computer Science, Minor in Mathematics</span> · University of Illinois Urbana-Champaign, 2024
+      <p class="detail">GPA 3.98 · National Merit Finalist · James Scholar · ISUR Scholar</p>
+    </li>
+  </ul>
+</section>
 
-        <hr>
-
-        <!-- Experience -->
-        <section class="section" id="experience">
-            <h2>Experience</h2>
-
-            <div class="entry">
-                <div class="entry-year">2025 –</div>
-                <div>
-                    <h3 class="entry-title">Software Engineer, ML Infrastructure</h3>
-                    <div class="entry-meta">Capital One · Arlington, VA</div>
-                    <div class="entry-body">
-                        <p>Reliability checks and validation systems for production ML pipelines. Built automated testing frameworks reducing manual verification by <strong>99%</strong>. Working on fault-tolerant distributed systems, observability, and CI/CD.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="entry">
-                <div class="entry-year">2025</div>
-                <div>
-                    <h3 class="entry-title">Graduate Research Assistant — Information Retrieval &amp; LLMs</h3>
-                    <div class="entry-meta">Zhai Lab, UIUC · Urbana, IL</div>
-                    <div class="entry-body">
-                        <p>Built a <strong>135M-parameter Transformer reranker</strong> competitive with multi-billion-parameter baselines. Ran controlled ablations on scaling, regularization, and representation quality. Contributed to work awarded <strong>SIGIR 2025 Spotlight</strong>; first-author publications in ACL Findings and SIGIRD.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="entry">
-                <div class="entry-year">2023 – 24</div>
-                <div>
-                    <h3 class="entry-title">Student Researcher</h3>
-                    <div class="entry-meta">National Center for Supercomputing Applications (NCSA) · Urbana, IL</div>
-                    <div class="entry-body">
-                        <p>Trained domain-specific LLMs using selective pretraining and noise-filtered corpora. HPC-scale training workflows and parameter-efficient tuning.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <hr>
-
-        <!-- Education -->
-        <section class="section" id="education">
-            <h2>Education</h2>
-
-            <div class="entry">
-                <div class="entry-year">2025</div>
-                <div>
-                    <h3 class="entry-title">M.C.S. Computer Science</h3>
-                    <div class="entry-meta">University of Illinois Urbana-Champaign · data science specialization</div>
-                    <div class="entry-body">
-                        <p>Advanced NLP, deep learning, computational neuroscience.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="entry">
-                <div class="entry-year">2024</div>
-                <div>
-                    <h3 class="entry-title">B.S. Computer Science</h3>
-                    <div class="entry-meta">University of Illinois Urbana-Champaign · minor in mathematics</div>
-                    <div class="entry-body">
-                        <p>National Merit Finalist · James Scholar · ISUR Scholar.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <hr>
-
-        <!-- Skills -->
-        <section class="section" id="skills">
-            <h2>Skills</h2>
-            <dl class="dl-grid">
-                <dt>ML &amp; AI</dt>
-                <dd>Transformers, LLMs, ViTs, PyTorch, W&amp;B, RAG, parameter-efficient tuning</dd>
-
-                <dt>Reliability</dt>
-                <dd>Sequential inference, uncertainty estimation, calibration, robustness analysis</dd>
-
-                <dt>Systems</dt>
-                <dd>Python, C++, Docker, Kubernetes, AWS, Linux, Git, CI/CD, distributed systems</dd>
-            </dl>
-        </section>
-
-        <hr>
-
-        <!-- Contact -->
-        <section class="section" id="contact">
-            <h2>Contact</h2>
-            <p>Always interested in conversations about LLM reliability, calibration, and uncertainty quantification — research collaborations, new opportunities, or just a good thread.</p>
-            <div class="contact-links">
-                <a href="mailto:ericmodesitt89@gmail.com">ericmodesitt89@gmail.com</a>
-                <a href="https://github.com/modeeric" target="_blank" rel="noopener">github.com/modeeric</a>
-                <a href="https://linkedin.com/in/eric-modesitt" target="_blank" rel="noopener">linkedin.com/in/eric-modesitt</a>
-            </div>
-        </section>
-
-    </div>
-    </main>
-
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2025 Eric Modesitt</p>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
+</main>
+<footer aria-labelledby="contact">
+  <h2 id="contact" class="contact-h">Contact</h2>
+  <p><a href="mailto:ericmodesitt89@gmail.com">ericmodesitt89@gmail.com</a></p>
+  <p><a href="https://github.com/ModeEric">GitHub</a><span class="sep">·</span><a href="https://linkedin.com/in/eric-modesitt">LinkedIn</a><span class="sep">·</span><a href="https://huggingface.co/ericmodesitt">Hugging&nbsp;Face</a></p>
+  <p class="copy">© 2026 Eric Modesitt</p>
+</footer>
 </body>
 </html>
