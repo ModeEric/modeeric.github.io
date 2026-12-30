@@ -1,191 +1,460 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eric Modesitt</title>
-<meta name="description" content="ML researcher focused on the reliability, robustness, and safety of large language models. Anthropic Fellow researching when activation-probe safety monitors fail and how to predict failure before deployment.">
-<meta property="og:title" content="Eric Modesitt">
-<meta property="og:description" content="ML researcher focused on the reliability, robustness, and safety of large language models. Anthropic Fellow researching when activation-probe safety monitors fail and how to predict failure before deployment.">
-<meta property="og:url" content="https://modeeric.github.io/">
-<meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='6'%20fill='%231c1c1c'/%3E%3Crect%20x='9'%20y='9'%20width='14'%20height='14'%20fill='%23fdfdfa'/%3E%3C/svg%3E">
-<style>
-:root{
-  --bg:#fdfdfa;
-  --text:#1c1c1c;
-  --muted:#5c5b57;
-  --link:#23518f;
-  --rule:#e3e1da;
-  color-scheme:light dark;
-}
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#17181b;
-    --text:#e7e5df;
-    --muted:#a4a29b;
-    --link:#a5c0e6;
-    --rule:#2e2f34;
-  }
-}
-*{box-sizing:border-box}
-html{overflow-wrap:break-word}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Charter,"Bitstream Charter",Georgia,Cambria,"Times New Roman",serif;
-  font-size:1.0625rem;
-  line-height:1.65;
-}
-main{max-width:65ch;margin:0 auto;padding:3.5rem 1.25rem 2rem}
-h1{font-size:1.85rem;font-weight:600;letter-spacing:-0.01em;margin:0 0 .3rem;line-height:1.2}
-.headline{margin:0 0 .15rem}
-.where{margin:0;color:var(--muted)}
-header nav{margin-top:.9rem;font-size:.95rem}
-header nav a{margin-right:.35rem}
-header nav a+a{margin-left:.35rem}
-.bio{margin:1.4rem 0 0}
-.contact-h{border-top:none;padding-top:0;margin-top:0}
-h2{
-  font-size:.82rem;
-  font-weight:600;
-  text-transform:uppercase;
-  letter-spacing:.14em;
-  color:var(--muted);
-  border-top:1px solid var(--rule);
-  padding-top:1.6rem;
-  margin:2.6rem 0 1.1rem;
-}
-h3{font-size:1.17rem;font-weight:600;margin:0 0 .1rem;line-height:1.4}
-a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
-a:hover{text-decoration-thickness:2px}
-.venue{font-variant-caps:all-small-caps;letter-spacing:.05em;color:var(--muted);font-size:1rem}
-.pub{margin:0 0 1.8rem}
-.pub p{margin:.3rem 0}
-.authors{font-size:.93rem;color:var(--muted)}
-.publinks{font-size:.93rem;overflow-wrap:anywhere}
-.sep{color:var(--muted);padding:0 .2rem}
-ul.plain{list-style:none;margin:0;padding:0}
-ul.plain>li{margin:0 0 1.35rem}
-ul.xp>li{display:grid;grid-template-columns:11.5ch 1fr;gap:0 1.25rem}
-@media(max-width:560px){ul.xp>li{display:block}.xp .dates{display:block;margin-bottom:.1rem}}
-.dates{font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
-.role{font-weight:600}
-.detail{font-size:.97rem;margin:.15rem 0 0}
-ul.repos>li{margin:0 0 .85rem}
-.repo{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em}
-footer{border-top:1px solid var(--rule);margin:2.8rem 0 0;padding:1.4rem 0 0;font-size:.95rem}
-footer p{margin:.3rem 0}
-.copy{color:var(--muted);font-size:.88rem;margin-top:1.2rem}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eric Modesitt | Machine learning researcher</title>
+  <meta name="description" content="Eric Modesitt studies how people and AI systems catch each other’s mistakes. Research on agent evaluation, language model safeguards, and human oversight.">
+  <link rel="canonical" href="https://modeeric.github.io/">
+  <meta property="og:title" content="Eric Modesitt | Machine learning researcher">
+  <meta property="og:description" content="Research on agent evaluation, language model safeguards, and human oversight. Selected papers, projects, and experience.">
+  <meta property="og:url" content="https://modeeric.github.io/">
+  <meta property="og:type" content="profile">
+  <meta property="profile:first_name" content="Eric">
+  <meta property="profile:last_name" content="Modesitt">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbf8">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#15171c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%232544c9'/%3E%3Ctext%20x='6'%20y='24'%20fill='white'%20font-size='28'%20font-style='italic'%20font-family='serif'%3Ee.%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #fbfbf8;
+      --ink: #171920;
+      --copy: #373b45;
+      --muted: #606571;
+      --accent: #2343be;
+      --art: #294ed5;
+      --rule: #d9dbde;
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #15171c;
+        --ink: #f5f4ef;
+        --copy: #d1d4de;
+        --muted: #a4aab8;
+        --accent: #a2b7ff;
+        --art: #92acff;
+        --rule: #383d46;
+      }
+    }
+    * { box-sizing: border-box }
+    html { scroll-padding-top: 1rem; overflow-wrap: break-word }
+    body {
+      width: min(86%, 64rem);
+      margin: auto;
+      font: 1rem/1.6 var(--sans);
+      color: var(--copy);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p, ul { margin: 0 }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--ink); text-wrap: balance }
+    h1 { font-size: clamp(4rem, 7.1vw, 5.6rem); letter-spacing: -.042em; line-height: 1.03; margin-left: -.038em }
+    h2 { font-size: clamp(2rem, 3.4vw, 2.6rem); letter-spacing: -.04em; line-height: 1.12 }
+    h3 { font-size: 1.62rem; letter-spacing: -.024em; line-height: 1.18 }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .2em }
+    a:hover { text-decoration-thickness: 2px }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; border-radius: 2px }
+    .skip { position: absolute; top: -12rem; background: var(--paper); padding: .5rem }
+    .skip:focus { top: 1rem; z-index: 1 }
+    header, nav, .profiles, .resources, .section-head, footer { display: flex; align-items: center; flex-wrap: wrap }
+    header, .section-head, footer { justify-content: space-between; gap: 1rem }
+    header { min-height: 5.3rem; border-bottom: 1px solid var(--rule) }
+    .monogram { font: bold italic 2.25rem/1 Georgia, "Times New Roman", serif; letter-spacing: -.062em }
+    nav { gap: clamp(1.25rem, 3vw, 2.5rem); font-size: .925rem; font-weight: 500 }
+    nav a, .profiles a, h3 a { color: var(--ink) }
+    nav a, .profiles a, .monogram, h3 a, .resources a, .index-link, footer a { text-decoration: none }
+    nav a:hover, .profiles a:hover, h3 a:hover, .resources a:hover, .index-link:hover, footer a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+    }
+    nav a, .profiles a, .resources a, .index-link, footer a { padding: .5rem 0 }
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 5%;
+      padding: clamp(3rem, 5.5vw, 4.75rem) 0;
+    }
+    .intro p { max-width: 59ch; margin-top: 1.05rem; font-size: 1.1rem; line-height: 1.58; text-wrap: pretty }
+    .intro .lead { text-wrap: balance; margin-top: 1.35rem; color: var(--ink); font-size: clamp(1.22rem, 1.72vw, 1.4rem); line-height: 1.43; letter-spacing: -.018em }
+    .intro p a { text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent) }
+    .profiles { gap: .35rem 1.7rem; margin-top: 1.35rem; font-size: .94rem; font-weight: 500 }
+    .profiles a, .index-link { display: inline-flex; align-items: center; gap: .5rem }
+    .icon { width: 1.24em; height: 1.24em; flex: none; fill: currentColor }
+    .figure { width: 100%; display: block; stroke: var(--art); fill: none; stroke-width: .95 }
+    .section-head { padding: 2.25rem 0 1.75rem; border-top: 1px solid var(--ink); align-items: baseline }
+    .index-link { font-size: .9rem; font-weight: 500 }
+    .entry {
+      min-width: 0;
+      border-top: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 20% 1fr;
+      column-gap: 3%;
+      padding: 1.85rem 0;
+      break-inside: avoid;
+    }
+    .entry:last-child { padding-bottom: 3.3rem }
+    .meta { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; line-height: 1.55; padding-top: .25rem }
+    .venue { display: block; color: var(--ink); font-weight: 500 }
+    .entry p:not(.meta) { max-width: 75ch; margin-top: .7rem; text-wrap: pretty }
+    .entry p.authors { color: var(--muted); font-size: .92rem; line-height: 1.5; margin-top: .5rem }
+    .authors strong { color: var(--copy); font-weight: 600; white-space: nowrap }
+    .resources { list-style: none; padding: 0; gap: 0 1.4rem; margin: .35rem 0 -.5rem; font-size: .91rem; font-weight: 500 }
+    .resources a { display: inline-block }
+    .history { padding: 0; list-style: none }
+    .history .entry { padding: 1.4rem 0 }
+    .history .entry:last-child { padding-bottom: 3.2rem }
+    .history .meta { padding-top: .12rem }
+    .history h3 { font: 600 1.075rem/1.45 var(--sans); letter-spacing: -.012em }
+    .role { color: var(--muted); font-weight: 400 }
+    .history p:not(.meta) { margin-top: .35rem }
+    footer { border-top: 1px solid var(--ink); font-size: .9rem; padding: 1.25rem 0 2rem; color: var(--muted) }
+    @media (max-width: 55rem) {
+      body { width: 90% }
+      .intro { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 3% }
+      .intro p { font-size: 1rem }
+      .entry { grid-template-columns: 22% 1fr }
+      .profiles { column-gap: 1.1rem }
+    }
+    @media (max-width: 44rem) {
+      body { width: auto; max-width: 36rem; padding-inline: 1.35rem }
+      header { min-height: 4.3rem }
+      nav { gap: 1rem; font-size: .86rem }
+      .monogram { font-size: 1.9rem }
+      .intro { display: block; padding: 2.5rem 0 2rem; position: relative }
+      .figure { position: absolute; width: 21%; top: 2.35rem; right: 0; stroke-width: 2.4 }
+      .figure ellipse:not(:nth-child(3n+1)) { display: none }
+      h1 { font-size: clamp(2.25rem, 11.2vw, 4.2rem); line-height: 1.3 }
+      h3 { font-size: 1.45rem }
+      .intro .lead { margin-top: 1.3rem; font-size: 1.18rem }
+      .profiles { font-size: .88rem; gap: .25rem 1.25rem; margin-top: 1rem }
+      .profiles a { gap: .38rem }
+      .entry { display: block; padding: 1.55rem 0 }
+      .entry:last-child, .history .entry:last-child { padding-bottom: 2.3rem }
+      .meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; font-size: .85rem; margin-bottom: .55rem; padding: 0 }
+      .section-head { padding: 1.7rem 0 1.25rem; gap: .4rem .8rem }
+      .index-link { font-size: .85rem }
+      .history .meta { margin-bottom: .25rem }
+      .role { display: block; font-size: 1rem }
+      .role span { display: none }
+      footer { gap: .25rem 1rem; padding-bottom: 1.25rem }
+    }
+    @media (max-width: 25rem) {
+      body { padding-inline: 1.05rem }
+      nav { gap: .8rem; font-size: .82rem }
+      header { gap: .4rem }
+      .profiles { column-gap: .85rem; font-size: .85rem }
+      .section-head h2 { font-size: 1.85rem }
+      .index-link { padding: .25rem 0 }
+    }
+    @media (max-width: 22rem) {
+      .section-head { flex-direction: column; gap: .15rem }
+      .figure { display: none }
+      .profiles { column-gap: 1rem }
+      .profiles svg { display: none }
+    }
+    @media print {
+      :root { --ink: black; --paper: white; --copy: #222; --muted: #444; --accent: #224195 }
+      body { width: auto; padding: 0; font-size: 10pt }
+      header, .figure, .skip, .index-link, footer a { display: none }
+      .intro, .entry { display: block; padding: .7rem 0 }
+      .intro p, .entry p:not(.meta) { max-width: none }
+      h1 { font-size: 30pt }
+      h2 { font-size: 19pt }
+      h3 { font-size: 15pt }
+      .section-head { padding: 1rem 0; break-after: avoid }
+    }
+  </style>
 </head>
-<body>
-<main>
+<body id="top">
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <a class="monogram" href="#top" aria-label="Eric Modesitt, home">em.</a>
+    <nav aria-label="Sections">
+      <a href="#research">Research</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+    </nav>
+  </header>
 
-<header>
-  <h1>Eric Modesitt</h1>
-  <p class="headline">ML Researcher — AI Safety, LLM Reliability &amp; Interpretability</p>
-  <p class="where">Berkeley, California</p>
-  <nav aria-label="Profiles">
-    <a href="https://github.com/ModeEric">GitHub</a><span class="sep">·</span><a href="https://linkedin.com/in/eric-modesitt">LinkedIn</a><span class="sep">·</span><a href="https://huggingface.co/ericmodesitt">Hugging&nbsp;Face</a>
-  </nav>
-  <p class="bio">Builder–researcher focused on the reliability, robustness, and safety of large language models. Currently an Anthropic Fellow researching when activation-probe safety monitors fail and how to predict failure before deployment. Background spans statistical guarantees for LLM inference, large-scale data curation, and production ML reliability.</p>
-</header>
+  <main id="content">
+    <div class="intro">
+      <div>
+        <h1>Eric Modesitt</h1>
+        <p class="lead">I’m a machine learning researcher studying how people and AI systems catch each other’s mistakes.</p>
+        <p>At <a href="https://sampura.org/team/">Sampura Research</a>, I study how to verify what AI agents do. As an <a href="https://alignment.anthropic.com/2025/anthropic-fellows-program-2026/">Anthropic AI Safety Fellow</a>, I investigated when language model safeguards fail.</p>
+        <p id="now">I’ll join <a href="https://www.lila.ai/">Lila Sciences</a> as a Member of Technical Staff in <time datetime="2027-01">January 2027</time>.</p>
+        <div class="profiles" id="contact" role="group" aria-label="Contact and profiles">
+          <a href="https://github.com/ModeEric">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.11.8-.25.8-.56v-2.17c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.72 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.58-.3-5.29-1.29-5.29-5.74 0-1.27.45-2.3 1.19-3.11-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.19 1.19a11 11 0 0 1 5.81 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.78.12 3.07.74.81 1.19 1.84 1.19 3.11 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+            </svg>GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/eric-modesitt">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" d="M3 1.5h18q1.5 0 1.5 1.5v18q0 1.5-1.5 1.5H3q-1.5 0-1.5-1.5V3q0-1.5 1.5-1.5ZM6.3 4.2a1.82 1.82 0 1 0 0 3.64 1.82 1.82 0 1 0 0-3.64ZM4.7 9.3v10h3.2v-10Zm5.2 0v10H13v-5c0-3 3.5-3.3 3.5 0v5h3.2v-5.8c0-5.25-5.1-5.16-6.8-2.86V9.3Z"/>
+            </svg>LinkedIn
+          </a>
+          <a href="https://huggingface.co/ericmodesitt">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none">
+              <g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2.6 13a9.5 9.5 0 1 1 18.8 0M8.9 20.5a9.5 9.5 0 0 0 6.2 0M8 8.5v.8m8-.8v.8M9 12q3 3.6 6 0"/>
+                <path d="M9 20.5c-3 .4-7-1.8-7.6-4.8-.3-1.6 1.4-1 2.8-.1-.8-2.3.3-3.4 2-1.8l2.7 2.4c1.9-.4 2.5.9 1.4 1.8ZM15 20.5c3 .4 7-1.8 7.6-4.8.3-1.6-1.4-1-2.8-.1.8-2.3-.3-3.4-2-1.8l-2.7 2.4c-1.9-.4-2.5.9-1.4 1.8Z"/>
+              </g>
+            </svg>Hugging Face
+          </a>
+        </div>
+      </div>
+      <!-- The ellipse axes rotate 1.5 turns over one circuit of the ring. -->
+      <svg viewBox="-183.8 -157.7 383.4 308.5" class="figure" aria-hidden="true">
+        <ellipse rx="91" ry="47.5" transform="translate(110.9 -32.6) rotate(-54.4)"/>
+        <ellipse rx="91" ry="46.9" transform="translate(112.2 -29) rotate(-49.2)"/>
+        <ellipse rx="91" ry="46.2" transform="translate(113 -25.4) rotate(-44)"/>
+        <ellipse rx="91" ry="45.5" transform="translate(113.3 -21.8) rotate(-38.9)"/>
+        <ellipse rx="91" ry="44.8" transform="translate(113.2 -18.2) rotate(-33.7)"/>
+        <ellipse rx="91" ry="44.1" transform="translate(112.7 -14.7) rotate(-28.5)"/>
+        <ellipse rx="91" ry="43.3" transform="translate(111.6 -11.3) rotate(-23.3)"/>
+        <ellipse rx="91" ry="42.5" transform="translate(110.2 -7.8) rotate(-18.1)"/>
+        <ellipse rx="91" ry="41.7" transform="translate(108.3 -4.5) rotate(-12.9)"/>
+        <ellipse rx="91" ry="40.8" transform="translate(105.9 -1.2) rotate(-7.7)"/>
+        <ellipse rx="91" ry="40" transform="translate(103.2 2.1) rotate(-2.5)"/>
+        <ellipse rx="91" ry="39.1" transform="translate(100.1 5.3) rotate(2.7)"/>
+        <ellipse rx="91" ry="38.2" transform="translate(96.6 8.5) rotate(7.9)"/>
+        <ellipse rx="91" ry="37.3" transform="translate(92.7 11.6) rotate(13.1)"/>
+        <ellipse rx="91" ry="36.4" transform="translate(88.5 14.7) rotate(18.3)"/>
+        <ellipse rx="91" ry="35.5" transform="translate(84 17.7) rotate(23.5)"/>
+        <ellipse rx="91" ry="34.6" transform="translate(79.1 20.7) rotate(28.6)"/>
+        <ellipse rx="91" ry="33.7" transform="translate(74.1 23.7) rotate(33.8)"/>
+        <ellipse rx="91" ry="32.8" transform="translate(68.7 26.6) rotate(39)"/>
+        <ellipse rx="91" ry="31.9" transform="translate(63.2 29.5) rotate(44.2)"/>
+        <ellipse rx="91" ry="31" transform="translate(57.4 32.4) rotate(49.4)"/>
+        <ellipse rx="91" ry="30.2" transform="translate(51.5 35.3) rotate(54.6)"/>
+        <ellipse rx="91" ry="29.4" transform="translate(45.4 38.1) rotate(59.8)"/>
+        <ellipse rx="91" ry="28.6" transform="translate(39.2 40.9) rotate(65)"/>
+        <ellipse rx="91" ry="27.8" transform="translate(32.9 43.6) rotate(70.2)"/>
+        <ellipse rx="91" ry="27" transform="translate(26.6 46.4) rotate(75.4)"/>
+        <ellipse rx="91" ry="26.3" transform="translate(20.1 49) rotate(80.6)"/>
+        <ellipse rx="91" ry="25.7" transform="translate(13.7 51.6) rotate(85.8)"/>
+        <ellipse rx="91" ry="25" transform="translate(7.3 54.2) rotate(91)"/>
+        <ellipse rx="91" ry="24.4" transform="translate(0.9 56.6) rotate(96.1)"/>
+        <ellipse rx="91" ry="23.9" transform="translate(-5.5 59) rotate(101.3)"/>
+        <ellipse rx="91" ry="23.4" transform="translate(-11.8 61.3) rotate(106.5)"/>
+        <ellipse rx="91" ry="22.9" transform="translate(-18 63.4) rotate(111.7)"/>
+        <ellipse rx="91" ry="22.5" transform="translate(-24.1 65.4) rotate(116.9)"/>
+        <ellipse rx="91" ry="22.1" transform="translate(-30.1 67.2) rotate(122.1)"/>
+        <ellipse rx="91" ry="21.8" transform="translate(-36 68.9) rotate(127.3)"/>
+        <ellipse rx="91" ry="21.5" transform="translate(-41.7 70.4) rotate(132.5)"/>
+        <ellipse rx="91" ry="21.3" transform="translate(-47.2 71.6) rotate(137.7)"/>
+        <ellipse rx="91" ry="21.2" transform="translate(-52.6 72.7) rotate(142.9)"/>
+        <ellipse rx="91" ry="21.1" transform="translate(-57.7 73.4) rotate(148.1)"/>
+        <ellipse rx="91" ry="21" transform="translate(-62.7 73.9) rotate(153.3)"/>
+        <ellipse rx="91" ry="21" transform="translate(-67.4 74.1) rotate(158.5)"/>
+        <ellipse rx="91" ry="21.1" transform="translate(-71.9 74.1) rotate(163.6)"/>
+        <ellipse rx="91" ry="21.2" transform="translate(-76.1 73.7) rotate(168.8)"/>
+        <ellipse rx="91" ry="21.4" transform="translate(-80.1 73) rotate(174)"/>
+        <ellipse rx="91" ry="21.6" transform="translate(-83.8 71.9) rotate(179.2)"/>
+        <ellipse rx="91" ry="21.8" transform="translate(-87.3 70.5) rotate(184.4)"/>
+        <ellipse rx="91" ry="22.2" transform="translate(-90.4 68.8) rotate(189.6)"/>
+        <ellipse rx="91" ry="22.5" transform="translate(-93.3 66.7) rotate(194.8)"/>
+        <ellipse rx="91" ry="23" transform="translate(-95.9 64.2) rotate(200)"/>
+        <ellipse rx="91" ry="23.4" transform="translate(-98.2 61.4) rotate(205.2)"/>
+        <ellipse rx="91" ry="24" transform="translate(-100.1 58.3) rotate(210.4)"/>
+        <ellipse rx="91" ry="24.5" transform="translate(-101.8 54.8) rotate(215.6)"/>
+        <ellipse rx="91" ry="25.1" transform="translate(-103.1 51) rotate(220.8)"/>
+        <ellipse rx="91" ry="25.8" transform="translate(-104.1 46.9) rotate(226)"/>
+        <ellipse rx="91" ry="26.5" transform="translate(-104.8 42.5) rotate(231.1)"/>
+        <ellipse rx="91" ry="27.2" transform="translate(-105.1 37.9) rotate(236.3)"/>
+        <ellipse rx="91" ry="27.9" transform="translate(-105.1 33) rotate(241.5)"/>
+        <ellipse rx="91" ry="28.7" transform="translate(-104.8 27.9) rotate(246.7)"/>
+        <ellipse rx="91" ry="29.5" transform="translate(-104.1 22.6) rotate(251.9)"/>
+        <ellipse rx="91" ry="30.3" transform="translate(-103.1 17.1) rotate(257.1)"/>
+        <ellipse rx="91" ry="31.2" transform="translate(-101.7 11.5) rotate(262.3)"/>
+        <ellipse rx="91" ry="32" transform="translate(-100 5.8) rotate(267.5)"/>
+        <ellipse rx="91" ry="32.9" transform="translate(-97.9 0) rotate(272.7)"/>
+        <ellipse rx="91" ry="33.8" transform="translate(-95.5 -5.8) rotate(277.9)"/>
+        <ellipse rx="91" ry="34.7" transform="translate(-92.7 -11.6) rotate(283.1)"/>
+        <ellipse rx="91" ry="35.6" transform="translate(-89.6 -17.3) rotate(288.3)"/>
+        <ellipse rx="91" ry="36.5" transform="translate(-86.1 -23) rotate(293.5)"/>
+        <ellipse rx="91" ry="37.4" transform="translate(-82.4 -28.6) rotate(298.6)"/>
+        <ellipse rx="91" ry="38.3" transform="translate(-78.3 -34) rotate(303.8)"/>
+        <ellipse rx="91" ry="39.2" transform="translate(-73.9 -39.2) rotate(309)"/>
+        <ellipse rx="91" ry="40.1" transform="translate(-69.2 -44.2) rotate(314.2)"/>
+        <ellipse rx="91" ry="41" transform="translate(-64.2 -49) rotate(319.4)"/>
+        <ellipse rx="91" ry="41.8" transform="translate(-59 -53.5) rotate(324.6)"/>
+        <ellipse rx="91" ry="42.6" transform="translate(-53.5 -57.7) rotate(329.8)"/>
+        <ellipse rx="91" ry="43.4" transform="translate(-47.7 -61.6) rotate(335)"/>
+        <ellipse rx="91" ry="44.2" transform="translate(-41.8 -65.2) rotate(340.2)"/>
+        <ellipse rx="91" ry="45" transform="translate(-35.6 -68.4) rotate(345.4)"/>
+        <ellipse rx="91" ry="45.7" transform="translate(-29.3 -71.2) rotate(350.6)"/>
+        <ellipse rx="91" ry="46.3" transform="translate(-22.8 -73.7) rotate(355.8)"/>
+        <ellipse rx="91" ry="47" transform="translate(-16.1 -75.7) rotate(361)"/>
+        <ellipse rx="91" ry="47.6" transform="translate(-9.4 -77.4) rotate(366.1)"/>
+        <ellipse rx="91" ry="48.1" transform="translate(-2.6 -78.7) rotate(371.3)"/>
+        <ellipse rx="91" ry="48.6" transform="translate(4.3 -79.5) rotate(376.5)"/>
+        <ellipse rx="91" ry="49.1" transform="translate(11.2 -80) rotate(381.7)"/>
+        <ellipse rx="91" ry="49.5" transform="translate(18.1 -80.1) rotate(386.9)"/>
+        <ellipse rx="91" ry="49.9" transform="translate(25 -79.9) rotate(392.1)"/>
+        <ellipse rx="91" ry="50.2" transform="translate(31.8 -79.2) rotate(397.3)"/>
+        <ellipse rx="91" ry="50.5" transform="translate(38.5 -78.2) rotate(402.5)"/>
+        <ellipse rx="91" ry="50.7" transform="translate(45.1 -76.9) rotate(407.7)"/>
+        <ellipse rx="91" ry="50.8" transform="translate(51.5 -75.3) rotate(412.9)"/>
+        <ellipse rx="91" ry="50.9" transform="translate(57.7 -73.4) rotate(418.1)"/>
+        <ellipse rx="91" ry="51" transform="translate(63.8 -71.3) rotate(423.3)"/>
+        <ellipse rx="91" ry="51" transform="translate(69.6 -68.8) rotate(428.5)"/>
+        <ellipse rx="91" ry="50.9" transform="translate(75.1 -66.2) rotate(433.6)"/>
+        <ellipse rx="91" ry="50.8" transform="translate(80.4 -63.4) rotate(438.8)"/>
+        <ellipse rx="91" ry="50.6" transform="translate(85.3 -60.3) rotate(444)"/>
+        <ellipse rx="91" ry="50.4" transform="translate(89.9 -57.2) rotate(449.2)"/>
+        <ellipse rx="91" ry="50.2" transform="translate(94.1 -53.9) rotate(454.4)"/>
+        <ellipse rx="91" ry="49.8" transform="translate(98 -50.5) rotate(459.6)"/>
+        <ellipse rx="91" ry="49.5" transform="translate(101.4 -47) rotate(464.8)"/>
+        <ellipse rx="91" ry="49" transform="translate(104.4 -43.5) rotate(470)"/>
+        <ellipse rx="91" ry="48.6" transform="translate(107 -39.9) rotate(475.2)"/>
+        <ellipse rx="91" ry="48" transform="translate(109.2 -36.3) rotate(480.4)"/>
+      </svg>
+    </div>
 
-<section aria-labelledby="now">
-  <h2 id="now">Now</h2>
-  <p><span class="role">AI Safety Fellow, Anthropic Fellows Program</span><br>
-  <span class="dates">Aug 2026–present · Berkeley, CA</span></p>
-  <p>Safeguards-mentored research project studying when activation-probe safety monitors fail — mapping failure modes of linear probes for policy enforcement and predicting probe performance from the written policy itself.</p>
-</section>
+    <section aria-labelledby="research">
+      <div class="section-head">
+        <h2 id="research">Selected research</h2>
+        <a class="index-link" href="https://dblp.org/pid/344/7510.html">dblp profile</a>
+      </div>
+      <article class="entry">
+        <p class="meta"><span class="venue">Preprint</span> <time datetime="2026-10">October 2026</time></p>
+        <div>
+          <h3><a href="https://arxiv.org/abs/2610.24969">Towards Human-AI Complementarity for AI Safety</a></h3>
+          <p class="authors">Sander Lanbo Shi, Miranda Anna Christ, <strong>Eric Modesitt</strong>, …, Rishub Jain</p>
+          <p>Across 35,613 judgments, we found that AI assistance could make people more accurate overall while making them less likely to catch the AI’s errors. I built a LoRA adapter to estimate model confidence and analyzed when people followed the AI’s advice.</p>
+          <ul class="resources">
+            <li><a href="https://arxiv.org/pdf/2610.24969" aria-label="AI safety paper, PDF">PDF</a></li>
+            <li><a href="https://arxiv.org/abs/2610.24969" aria-label="AI safety paper on arXiv">arXiv</a></li>
+            <li><a href="https://sparai.org/projects/sp26/recu4ePI8o6thONSs/">SPAR project</a></li>
+          </ul>
+        </div>
+      </article>
+      <article class="entry">
+        <p class="meta"><span class="venue">Preprint</span> <time datetime="2026-04">April 2026</time></p>
+        <div>
+          <h3><a href="https://arxiv.org/abs/2605.04070">Toward Human-AI Complementarity Across Diverse Tasks</a></h3>
+          <p class="authors">Yuzheng Xu, Annya Dahmani, Matthew D. Blanchard, …, <strong>Eric Modesitt</strong>, …, Rishub Jain</p>
+          <p>When should a model pass a question to a person? I compared 39 ways to estimate model confidence. Across 1,886 examples, our baseline routing method improved accuracy by just 0.4 percentage points over AI alone.</p>
+          <ul class="resources">
+            <li><a href="https://arxiv.org/pdf/2605.04070" aria-label="Diverse tasks paper, PDF">PDF</a></li>
+            <li><a href="https://arxiv.org/abs/2605.04070" aria-label="Diverse tasks paper on arXiv">arXiv</a></li>
+          </ul>
+        </div>
+      </article>
+      <article class="entry">
+        <p class="meta"><span class="venue">Findings of ACL</span> <time datetime="2025-07">July 2025</time></p>
+        <div>
+          <h3><a href="https://aclanthology.org/2025.findings-acl.51/">ORBIT: Cost-Effective Dataset Curation for Large Language Model Domain Adaptation with an Astronomy Case Study</a></h3>
+          <p class="authors"><strong>Eric Modesitt</strong>, Ke Yang, Spencer Hulsey, Xin Liu, ChengXiang Zhai, Volodymyr Kindratenko</p>
+          <p>We filtered 1.3 trillion tokens of web text down to 10 billion tokens about astronomy. Fine-tuning Llama 3 8B on one billion of those tokens raised its MMLU astronomy score from 69% to 76%.</p>
+          <ul class="resources">
+            <li><a href="https://aclanthology.org/2025.findings-acl.51/">ACL Anthology</a></li>
+            <li><a href="https://arxiv.org/abs/2412.14436" aria-label="ORBIT on arXiv">arXiv</a></li>
+            <li><a href="https://github.com/ModeEric/ORBIT-Llama" aria-label="ORBIT code">Code</a></li>
+            <li><a href="https://huggingface.co/datasets/ericmodesitt/ORBIT-Astro">Dataset</a></li>
+          </ul>
+        </div>
+      </article>
+      <article class="entry">
+        <p class="meta"><span class="venue">SIGIR LiveRAG</span> <span>2025 · Poster</span></p>
+        <div>
+          <h3><a href="https://huggingface.co/datasets/LiveRAG/Reports/blob/main/SIGIR_2025_LiveRAG-Workshop_2580.pdf">TinyUPR: Budget Constrained Query Likelihood Reranking for the SIGIR 2025 LiveRAG Challenge</a></h3>
+          <p class="authors"><strong>Eric Modesitt</strong>, Ke Yang, ChengXiang Zhai</p>
+          <p>We ranked retrieved passages by how likely a small language model was to generate the original question from each passage. The goal was to find useful evidence under a tight compute budget.</p>
+          <ul class="resources">
+            <li><a href="https://huggingface.co/datasets/LiveRAG/Reports/blob/main/SIGIR_2025_LiveRAG-Workshop_2580.pdf">Workshop report</a></li>
+            <li><a href="https://huggingface.co/datasets/LiveRAG/Reports">Challenge reports</a></li>
+          </ul>
+        </div>
+      </article>
+    </section>
 
-<section aria-labelledby="research">
-  <h2 id="research">Research &amp; Publications</h2>
+    <section aria-labelledby="experience">
+      <div class="section-head"><h2 id="experience">Experience</h2></div>
+      <ul class="history">
+        <li class="entry">
+          <p class="meta">Nov 2026 – present</p>
+          <div>
+            <h3><a href="https://sampura.org/team/">Sampura Research</a> <span class="role"><span>· </span>Researcher</span></h3>
+            <p>If an agent says it updated a Spotify playlist, can another model tell whether it succeeded? I compare the model’s judgment with what actually changed in the app.</p>
+          </div>
+        </li>
+        <li class="entry">
+          <p class="meta">Aug – Nov 2026</p>
+          <div>
+            <h3>Anthropic Fellows Program <span class="role"><span>· </span>AI Safety Fellow</span></h3>
+            <p>I studied when linear probes that monitor a model’s internal activations miss policy violations. With mentorship from the Safeguards team, I tested whether the wording of a policy could predict those failures.</p>
+          </div>
+        </li>
+        <li class="entry">
+          <p class="meta">2026</p>
+          <div>
+            <h3>CORDA <span class="role"><span>· </span>Democracy Fellow</span></h3>
+            <p>I helped build Civic Evals to test how reliably language models answer questions about elections and public policy. We asked the same questions about immigration and health care while varying the user’s stated politics.</p>
+            <ul class="resources">
+              <li><a href="https://civicevals.org/">Results dashboard</a></li>
+              <li><a href="https://github.com/ModeEric/civic-evals" aria-label="Civic Evals code">Code</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="entry">
+          <p class="meta">Spring 2026</p>
+          <div>
+            <h3>SPAR <span class="role"><span>· </span>Methods researcher</span></h3>
+            <p>I designed a protocol to measure how well model confidence predicts accuracy, working with Rishub Jain in the Supervised Program for Alignment Research.</p>
+          </div>
+        </li>
+        <li class="entry">
+          <p class="meta">Aug 2025 – Jul 2026</p>
+          <h3>Capital One <span class="role"><span>· </span>Software Engineer, ML Infrastructure</span></h3>
+        </li>
+        <li class="entry">
+          <p class="meta">Jan – Aug 2025</p>
+          <div>
+            <h3>Zhai Lab, UIUC <span class="role"><span>· </span>Graduate Research Assistant</span></h3>
+            <p>I built a 135-million-parameter transformer to rank search results and compared it with models containing billions of parameters.</p>
+          </div>
+        </li>
+        <li class="entry">
+          <p class="meta">Aug 2023 – Dec 2024</p>
+          <div>
+            <h3>National Center for Supercomputing Applications <span class="role"><span>· </span>Student Researcher</span></h3>
+            <p>I trained specialist language models and developed methods for selecting training data from large collections of web text.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
 
-  <article class="pub">
-    <h3><a href="https://arxiv.org/abs/2412.14436">ORBIT: Cost-Effective Dataset Curation for Large Language Model Domain Adaptation with an Astronomy Case Study</a></h3>
-    <p class="venue">ACL 2025 Findings · First author</p>
-    <p class="authors">Eric Modesitt, Ke Yang, Spencer Hulsey, Chengxiang Zhai, Volodymyr Kindratenko</p>
-    <p>Refined the 1.3T-token FineWeb-Edu corpus into a 10B-token astronomy subset; fine-tuning LLaMA-3-8B on the curated data improved MMLU astronomy from 69% to 76%. The method was also validated on law and medicine. Datasets, code, and model are open-sourced.</p>
-    <p class="publinks"><a href="https://arxiv.org/abs/2412.14436">arXiv</a><span class="sep">·</span><a href="https://aclanthology.org/2025.findings-acl.51/">ACL Anthology</a><span class="sep">·</span><a href="https://github.com/ModeEric/ORBIT-Llama">Code</a></p>
-  </article>
-
-  <article class="pub">
-    <h3>Sequential Multi-Persona Direct Logit Inference (SMP-DLI)</h3>
-    <p class="venue">Working paper · 2025</p>
-    <p>A sequential LLM inference system that adaptively allocates compute based on confidence: calibrated uncertainty estimates, statistical early stopping, and methods for knowing when models should abstain.</p>
-  </article>
-
-  <article class="pub">
-    <h3>Scalable Oversight Through Human-AI Complementarity for Harm Detection</h3>
-    <p class="venue">Paper in preparation · SPAR, Spring 2026</p>
-    <p class="authors">SPAR (Supervised Program for Alignment Research), methods team; project led by Rishub Jain (Google DeepMind)</p>
-    <p>Methods for increasing human–AI complementarity on harm-identification tasks: a learned (LoRA-based) confidence signal and learned routing for combining human and AI judgments. Designed the team's calibration protocol.</p>
-    <p class="publinks"><a href="https://sparai.org/projects/sp26/recu4ePI8o6thONSs">Project page</a></p>
-  </article>
-
-  <article class="pub">
-    <h3>civic-evals — Civic Information Reliability</h3>
-    <p class="venue">CORDA Democracy Fellowship · 2026</p>
-    <p class="authors">1st cohort, Project 03; Fellow (one of six); project led by Justin Shenk (BlueDot Impact)</p>
-    <p>An open evaluation suite, built on inspect-ai, measuring how reliably LLMs answer civic questions — 1,214 graded answers across 8 evals and 9 scorers. Fellows built the persona-drift taxonomy, sycophancy and demographic-bias analyses, and a cross-model bias study on byte-identical candidate profiles differing only in policy direction.</p>
-    <p class="publinks"><a href="https://civicevals.org">civicevals.org</a><span class="sep">·</span><a href="https://github.com/ModeEric/civic-evals">Code</a></p>
-  </article>
-</section>
-
-<section aria-labelledby="experience">
-  <h2 id="experience">Experience</h2>
-  <ul class="plain xp">
-    <li>
-      <span class="dates">Aug 2026–present</span>
-      <span class="role">AI Safety Fellow</span> · Anthropic Fellows Program · Berkeley, CA
-      <p class="detail">See <a href="#now">Now</a>.</p>
-    </li>
-    <li>
-      <span class="dates">Spring 2026</span>
-      <span class="role">Researcher, Methods Team (Scalable Oversight)</span> · SPAR
-      <p class="detail">Mentor: Rishub Jain, Google DeepMind.</p>
-    </li>
-    <li>
-      <span class="dates">2026</span>
-      <span class="role">Democracy Fellow</span> · CORDA Democracy Fellowship
-      <p class="detail">civic-evals, with BlueDot Impact.</p>
-    </li>
-    <li>
-      <span class="dates">Aug 2025–Jul 2026</span>
-      <span class="role">Software Engineer, ML Infrastructure</span> · Capital One · Arlington, VA
-    </li>
-    <li>
-      <span class="dates">Jan 2025–Aug 2025</span>
-      <span class="role">Graduate Research Assistant, IR &amp; LLMs</span> · Zhai Lab, UIUC
-      <p class="detail">Built a 135M-parameter Transformer reranker competitive with multi-billion-parameter baselines; contributed to work awarded SIGIR 2025 Spotlight; first-author publications in ACL Findings and SIGIR.</p>
-    </li>
-    <li>
-      <span class="dates">Aug 2023–Dec 2024</span>
-      <span class="role">Student Researcher</span> · NCSA
-      <p class="detail">Trained domain-specific LLMs using selective pretraining and noise-filtered corpora; HPC-scale workflows; parameter-efficient tuning.</p>
-    </li>
-  </ul>
-</section>
-
-<section aria-labelledby="education">
-  <h2 id="education">Education</h2>
-  <ul class="plain">
-    <li>
-      <span class="role">M.C.S., Computer Science (Data Science Specialization)</span> · University of Illinois Urbana-Champaign, 2025
-    </li>
-    <li>
-      <span class="role">B.S., Computer Science, Minor in Mathematics</span> · University of Illinois Urbana-Champaign, 2024
-    </li>
-  </ul>
-</section>
-
-</main>
-<footer aria-labelledby="contact">
-  <h2 id="contact" class="contact-h">Contact</h2>
-  <p><a href="https://github.com/ModeEric">GitHub</a><span class="sep">·</span><a href="https://linkedin.com/in/eric-modesitt">LinkedIn</a><span class="sep">·</span><a href="https://huggingface.co/ericmodesitt">Hugging&nbsp;Face</a></p>
-  <p class="copy">© 2026 Eric Modesitt</p>
-</footer>
+    <section aria-labelledby="education">
+      <div class="section-head"><h2 id="education">Education</h2></div>
+      <ul class="history">
+        <li class="entry">
+          <p class="meta">2025</p>
+          <div>
+            <h3>Master of Computer Science <span class="role"><span>· </span>Data Science specialization</span></h3>
+            <p>University of Illinois Urbana-Champaign</p>
+          </div>
+        </li>
+        <li class="entry">
+          <p class="meta">2024</p>
+          <div>
+            <h3>B.S. in Computer Science <span class="role"><span>· </span>Minor in Mathematics</span></h3>
+            <p>University of Illinois Urbana-Champaign</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <span>Eric Modesitt · San Francisco Bay Area</span>
+    <a href="#top">Back to top</a>
+  </footer>
 </body>
 </html>
